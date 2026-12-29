@@ -39,17 +39,14 @@ def get_commits(
     """
     Get commit information (title, author, files changes etc.)
 
-    Optionally get the commits between given dates.
-    Retrieve the entire git history if only 0 or 1 dates are given.
+    Retrieve the entire history when no dates are given.
 
     Parameters
     ----------
     since_date : str, default = None
-        If provided (and `until_date` is provided), the beginning of the date range
-        in which to retrieve commits
+        Start of the date range, if provided.
     until_date : str, default = None
-        If provided (and `since_date` is provided), the end of the date range
-        in which to retrieve commits
+        End of the date range, if provided.
 
     Returns
     -------
@@ -58,18 +55,11 @@ def get_commits(
         earliest commits first.
         Commit information is a dict containing "title", "date", "files" and more.
     """
-    if since_date and until_date:
-        command = [
-            _get_git_command(),
-            "log",
-            "--stat",
-            "--since",
-            since_date,
-            "--until",
-            until_date,
-        ]
-    else:
-        command = [_get_git_command(), "log", "--stat"]
+    command = [_get_git_command(), "log", "--stat"]
+    if since_date:
+        command.extend(["--since", since_date])
+    if until_date:
+        command.extend(["--until", until_date])
 
     try:
         lines = (
