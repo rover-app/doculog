@@ -64,16 +64,16 @@ class ChangelogRelease:
     ----------
     _version : str
         Tag of the version
-    _date : str
-        Date of version release. YYYY-MM-DD format.
+    _date : str or None
+        Release date in YYYY-MM-DD format, or None for Unreleased.
 
     Parameters
     ----------
     version : str
-    date : str
+    date : str or None
     """
 
-    def __init__(self, version: str, date: str) -> None:
+    def __init__(self, version: str, date: Optional[str]) -> None:
         self._version = version
         self._date = date
 
@@ -271,10 +271,7 @@ class ChangelogUnreleased(ChangelogRelease):
     """
 
     def __init__(self) -> None:
-        # Use some far future date to get all unreleased commits
-        # Some dates, e.g. 2100-12-31, yield 0 commits.
-        # TODO: Need to work out why
-        super().__init__("Unreleased", "2099-01-01")
+        super().__init__("Unreleased", None)
 
     def header(self) -> str:
         return f"## {self._version}"

@@ -1,6 +1,21 @@
 import pytest
 
-from doculog.changelog import ChangelogDoc, ChangelogRelease, ChangelogSection
+from doculog.changelog import (
+    ChangelogDoc,
+    ChangelogRelease,
+    ChangelogSection,
+    ChangelogUnreleased,
+)
+
+
+class TestChangelogUnreleased:
+    def test_log_starts_at_last_release_without_an_end_date(self, mocker):
+        mocker.patch("doculog.git._get_git_command", return_value="git")
+        log = mocker.patch("doculog.git.subprocess.check_output", return_value=b"")
+
+        ChangelogUnreleased().generate("2021-12-25")
+
+        assert log.call_args[0][0] == ["git", "log", "--stat", "--since", "2021-12-25"]
 
 
 class TestChangelogSection:
